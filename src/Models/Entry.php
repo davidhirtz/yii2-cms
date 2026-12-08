@@ -47,7 +47,7 @@ use yii\db\Query;
  *
  * @property int $tenant_id
  * @property int|null $parent_status
- * @property int|null|false $position
+ * @property int|null $position
  * @property string $name
  * @property string|null $slug
  * @property string|null $title

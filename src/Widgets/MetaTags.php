@@ -124,7 +124,8 @@ class MetaTags extends Widget
     }
 
     /**
-     * `null` shares the original file, as does a transformation the file is too small for.
+     * `null` shares the original image, as does a transformation the image is too small for; a file that is no image
+     * is left out.
      */
     public function transformation(Transformation|string|null $transformation): static
     {
@@ -335,7 +336,9 @@ class MetaTags extends Widget
                 continue;
             }
 
-            $images[] = [$file->getUrl(), $file->width, $file->height];
+            if ($file->hasPreview()) {
+                $images[] = [$file->getUrl(), $file->width, $file->height];
+            }
         }
 
         return $images;

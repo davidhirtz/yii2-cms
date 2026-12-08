@@ -135,10 +135,8 @@ abstract class ActiveRecord extends BaseActiveRecord implements
             return;
         }
 
-        $position = $this->getAttribute('position');
-
-        if (!$position) {
-            $this->setAttribute('position', $position !== false ? ($this->getMaxPosition() + 1) : 0);
+        if (!$this->getAttribute('position')) {
+            $this->setAttribute('position', $this->getMaxPosition() + 1);
         }
     }
 

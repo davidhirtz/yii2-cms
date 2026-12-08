@@ -146,6 +146,10 @@ bundle's own `resources/views/site/_sections.php` does.
 A model extending `Models\ActiveRecord` may now omit the `position` column — `setDefaultPosition()` returns
 early when there is none, rather than throwing on an unknown attribute. `Models\Block` is the first to do it.
 
+`position = false` no longer puts a new record first: the typecast turns it into `0` before `beforeSave()`, so it
+is appended. A project that wants new records first sets `position = 0` after `parent::beforeSave()` and moves the
+siblings down in `afterSave()`.
+
 ## 3.0 — The section-entry link is polymorphic
 
 `section_entry` is `entry_relation` (monorepo issue #109). The table is keyed by `model_class` / `model_id`, so a

@@ -1,3 +1,8 @@
+## Unreleased
+
+- Fixed `MetaTags` sharing a file that is no image, such as a video, as `og:image`
+- Removed the `position = false` sentinel of `setDefaultPosition()`, which the typecast had made unreachable
+
 ## 3.25.0 (November 21, 2026)
 
 - Added `getAdminTenantRouteParams()` to entries, sections and their assets, whose admin routes open another tenant's record in it

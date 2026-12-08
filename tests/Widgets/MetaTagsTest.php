@@ -189,6 +189,20 @@ class MetaTagsTest extends TestCase
         self::assertStringContainsString($this->getAssetFromFixture('entry-meta-image')->file->getFilename(), $head);
     }
 
+    public function testAFileThatIsNoImageIsLeftOut(): void
+    {
+        $entry = $this->getEntryFromFixture('page-enabled');
+
+        foreach ($entry->assets as $asset) {
+            $asset->file->extension = 'mp4';
+        }
+
+        $graph = $this->render($entry, ['assetType' => null]);
+
+        self::assertStringNotContainsString('og:image', $this->getHead());
+        self::assertStringNotContainsString('primaryImageOfPage', $graph);
+    }
+
     public function testTheImagesCanBeTurnedOff(): void
     {
         $entry = $this->getEntryFromFixture('page-enabled');
