@@ -9,12 +9,14 @@ use Hirtz\Cms\Test\Fixtures\Traits\CmsFixtureTrait;
 use Hirtz\Cms\Test\TestCase;
 use Hirtz\Skeleton\Test\Traits\UpgradeMigrationTrait;
 use Override;
+use PHPUnit\Framework\Attributes\Group;
 use Yii;
 use yii\db\Query;
 
 /**
  * The DDL commits the test transaction, so everything is undone by hand.
  */
+#[Group('upgrade')]
 class MenuIdsMigrationTest extends TestCase
 {
     use UpgradeMigrationTrait;

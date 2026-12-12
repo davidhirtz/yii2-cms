@@ -13,9 +13,11 @@ use Hirtz\Media\Models\Asset;
 use Hirtz\Skeleton\Test\Traits\UpgradeMigrationTrait;
 use Hirtz\Skeleton\Web\UrlManager;
 use Override;
+use PHPUnit\Framework\Attributes\Group;
 use Yii;
 use yii\db\Query;
 
+#[Group('upgrade')]
 class EntryLinksMigrationTest extends TestCase
 {
     use UpgradeMigrationTrait;

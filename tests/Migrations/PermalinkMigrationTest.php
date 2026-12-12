@@ -10,6 +10,7 @@ use Hirtz\Cms\Test\Fixtures\Traits\CmsFixtureTrait;
 use Hirtz\Cms\Test\TestCase;
 use Hirtz\Skeleton\Test\Traits\UpgradeMigrationTrait;
 use Override;
+use PHPUnit\Framework\Attributes\Group;
 use RuntimeException;
 use Yii;
 use yii\db\Command;
@@ -18,6 +19,7 @@ use yii\db\Query;
 /**
  * The DDL commits the test transaction, so the permalink table and its rows are restored by hand.
  */
+#[Group('upgrade')]
 class PermalinkMigrationTest extends TestCase
 {
     use CmsFixtureTrait;

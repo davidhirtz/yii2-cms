@@ -16,6 +16,7 @@ use Hirtz\Skeleton\Models\Trail;
 use Hirtz\Skeleton\Models\Translation;
 use Hirtz\Skeleton\Test\Traits\UpgradeMigrationTrait;
 use Override;
+use PHPUnit\Framework\Attributes\Group;
 use Yii;
 use yii\db\Expression;
 use yii\db\JsonExpression;
@@ -23,6 +24,7 @@ use yii\db\JsonExpression;
 /**
  * Adding the legacy file count column commits the test transaction, so everything is cleaned up by hand.
  */
+#[Group('upgrade')]
 class AssetMigrationTest extends TestCase
 {
     use UpgradeMigrationTrait;

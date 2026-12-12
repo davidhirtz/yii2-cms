@@ -9,6 +9,7 @@ use Hirtz\Cms\Test\Fixtures\Traits\CmsFixtureTrait;
 use Hirtz\Cms\Test\TestCase;
 use Hirtz\Skeleton\Test\Traits\UpgradeMigrationTrait;
 use Override;
+use PHPUnit\Framework\Attributes\Group;
 use RuntimeException;
 use Yii;
 use yii\db\Query;
@@ -16,6 +17,7 @@ use yii\db\Query;
 /**
  * The DDL commits the test transaction, so the columns are put back by hand.
  */
+#[Group('upgrade')]
 class JsonMigrationTest extends TestCase
 {
     use UpgradeMigrationTrait;
