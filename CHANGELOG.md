@@ -1,4 +1,4 @@
-## Unreleased
+## 3.25.1 (December 12, 2026)
 
 - Fixed `MetaTags` sharing a file that is no image, such as a video, as `og:image`
 - Removed the `position = false` sentinel of `setDefaultPosition()`, which the typecast had made unreachable
