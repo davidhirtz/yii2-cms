@@ -9,7 +9,7 @@ use Hirtz\Skeleton\Db\I18nActiveQuery;
 
 /**
  * @template T of Section
- * @template-extends I18nActiveQuery<Section>
+ * @extends I18nActiveQuery<T>
  */
 class SectionQuery extends I18nActiveQuery
 {

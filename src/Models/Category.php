@@ -272,12 +272,18 @@ class Category extends ActiveRecord implements SearchableInterface
         }
     }
 
+    /**
+     * @return CategoryQuery<static>
+     */
     #[Override]
     public static function find(): CategoryQuery
     {
         return Yii::createObject(CategoryQuery::class, [static::class]);
     }
 
+    /**
+     * @return CategoryQuery<static>
+     */
     public function findSiblings(): CategoryQuery
     {
         return static::find()->where(['parent_id' => $this->parent_id]);

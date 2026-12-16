@@ -15,9 +15,12 @@ use Hirtz\Cms\Models\Queries\CategoryQuery;
  */
 trait CategoryRelationTrait
 {
+    /**
+     * @return CategoryQuery<Category>
+     */
     public function getCategory(): CategoryQuery
     {
-        /** @var CategoryQuery $relation */
+        /** @var CategoryQuery<Category> $relation */
         $relation = $this->hasOne(Category::class, ['id' => 'category_id']);
         return $relation;
     }

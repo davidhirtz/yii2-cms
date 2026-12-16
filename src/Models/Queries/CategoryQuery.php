@@ -9,7 +9,8 @@ use Hirtz\Skeleton\Db\I18nActiveQuery;
 use yii\db\Expression;
 
 /**
- * @extends I18nActiveQuery<Category>
+ * @template T of Category
+ * @extends I18nActiveQuery<T>
  */
 class CategoryQuery extends I18nActiveQuery
 {

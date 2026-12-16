@@ -16,6 +16,9 @@ class CategorySitemap extends RecordSitemap
 {
     public string $modelClass = Category::class;
 
+    /**
+     * @return CategoryQuery<Category>
+     */
     #[Override]
     protected function getQuery(): CategoryQuery
     {

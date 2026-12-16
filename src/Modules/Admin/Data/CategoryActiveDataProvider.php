@@ -16,7 +16,7 @@ use yii\data\Pagination;
 use yii\data\Sort;
 
 /**
- * @property CategoryQuery $query
+ * @property CategoryQuery<Category> $query
  * @property Category[] $models
  * @method Category[] getModels()
  */
