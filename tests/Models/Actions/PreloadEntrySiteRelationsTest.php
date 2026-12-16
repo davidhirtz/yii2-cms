@@ -6,6 +6,7 @@ namespace Hirtz\Cms\Tests\Models\Actions;
 
 use Hirtz\Cms\Models\Actions\PreloadEntrySiteRelations;
 use Hirtz\Cms\Models\Entry;
+use Hirtz\Cms\Models\Queries\EntryQuery;
 use Hirtz\Cms\Models\Section;
 use Hirtz\Cms\Modules\ModuleTrait;
 use Hirtz\Cms\Test\Fixtures\Traits\CmsFixtureTrait;
@@ -15,6 +16,7 @@ use Hirtz\Cms\Test\TestCase;
 use Hirtz\Skeleton\Db\ActiveQuery;
 use Hirtz\Tenant\Models\Collections\TenantCollection;
 use Hirtz\Tenant\Models\Tenant;
+use Override;
 use Yii;
 
 class PreloadEntrySiteRelationsTest extends TestCase
@@ -196,6 +198,34 @@ class PreloadEntrySiteRelationsTest extends TestCase
         } finally {
             Yii::$container->clear(TestSection::class);
             TestSection::instance(true);
+        }
+    }
+
+    public function testSubclassNarrowsEntryQueryToItsEntryClass(): void
+    {
+        Yii::$container->set(Entry::class, TestEntry::class);
+
+        try {
+            $entry = $this->getEntryFromFixture('post-1');
+            ActiveQuery::setStatus(TestEntry::STATUS_ENABLED);
+
+            $preload = new /** @extends PreloadEntrySiteRelations<TestEntry> */ class (['entry' => $entry]) extends PreloadEntrySiteRelations {
+                /**
+                 * @return EntryQuery<TestEntry>
+                 */
+                #[Override]
+                public function getEntryQuery(): EntryQuery
+                {
+                    return parent::getEntryQuery();
+                }
+            };
+
+            $parent = $preload->getEntryQuery()->andWhere(['id' => $entry->parent_id])->one();
+
+            self::assertInstanceOf(TestEntry::class, $parent);
+            self::assertInstanceOf(TestEntry::class, $entry->parent);
+        } finally {
+            Yii::$container->clear(Entry::class);
         }
     }
 }

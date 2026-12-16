@@ -23,6 +23,9 @@ use yii\base\Component;
 use yii\base\Event;
 use yii\base\Model;
 
+/**
+ * @template T of Entry = Entry
+ */
 class PreloadEntrySiteRelations extends Component
 {
     use ModuleTrait;
@@ -31,6 +34,9 @@ class PreloadEntrySiteRelations extends Component
     public const string EVENT_AFTER_LOAD_ENTRIES = 'afterLoadEntries';
     public const string EVENT_AFTER_LOAD_FILES = 'afterLoadFiles';
 
+    /**
+     * @var T
+     */
     public Entry $entry;
 
     /**
@@ -39,7 +45,7 @@ class PreloadEntrySiteRelations extends Component
     public array $assets = [];
 
     /**
-     * @var Entry[]
+     * @var T[]
      */
     public array $entries = [];
 
@@ -305,11 +311,14 @@ class PreloadEntrySiteRelations extends Component
     }
 
     /**
-     * @return EntryQuery<Entry>
+     * @return EntryQuery<T>
      */
     protected function getEntryQuery(): EntryQuery
     {
-        return Entry::find()
+        /** @var EntryQuery<T> $query */
+        $query = Entry::find();
+
+        return $query
             ->selectSiteAttributes()
             ->withTranslations($this->getTranslationLanguages())
             ->withPermalinks()
