@@ -1,3 +1,7 @@
+## Unreleased
+
+- Added the entry class as a template of `PreloadEntrySiteRelations`; `SectionQuery` and `CategoryQuery` now type their results by the record class
+
 ## 3.25.1 (December 12, 2026)
 
 - Fixed `MetaTags` sharing a file that is no image, such as a video, as `og:image`
