@@ -509,6 +509,8 @@ class MetaTagsTest extends TestCase
 
     /**
      * The rendered head is a placeholder until the page ends, so the registered tags are read off the view.
+     *
+     * @phpstan-impure
      */
     private function getHead(): string
     {
