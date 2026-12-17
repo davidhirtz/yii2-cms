@@ -1,4 +1,4 @@
-## Unreleased
+## 3.25.2 (December 17, 2026)
 
 - Added the entry class as a template of `PreloadEntrySiteRelations`; `SectionQuery` and `CategoryQuery` now type their results by the record class
 
