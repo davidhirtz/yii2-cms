@@ -175,7 +175,6 @@ class EntrySitemapTest extends TestCase
 
     private function createSitemap(): EntrySitemap
     {
-        /** @var EntrySitemap $sitemap */
         $sitemap = Yii::createObject(EntrySitemap::class);
         return $sitemap;
     }

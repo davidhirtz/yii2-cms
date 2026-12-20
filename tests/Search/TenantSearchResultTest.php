@@ -50,7 +50,6 @@ class TenantSearchResultTest extends TestCase
 
         $search = new TenantSearchResultTestSearch([new SearchHit(Entry::class, $this->getEntry()->id, 1)]);
 
-        /** @var SearchResultBuilder $builder */
         $builder = Yii::createObject(SearchResultBuilder::class, [$search]);
 
         return $builder->build(new SearchRequest(query: 'x'), false)[0] ?? self::fail('No result.');

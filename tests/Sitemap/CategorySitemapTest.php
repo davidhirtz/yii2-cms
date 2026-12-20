@@ -52,7 +52,6 @@ class CategorySitemapTest extends TestCase
 
     private function createSitemap(): CategorySitemap
     {
-        /** @var CategorySitemap $sitemap */
         $sitemap = Yii::createObject(CategorySitemap::class);
         return $sitemap;
     }
